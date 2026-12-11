@@ -1,7 +1,7 @@
 # Updated Preliminary Results Briefing for Grant Proposal (`qCLS` + `qVCV` + `qPRO` / `qPRO-Rx`)
 
-**Purpose:** Updated technical & quantitative handoff (Nov 20, 2026) for the *Preliminary Studies* and *Approach* sections of the grant proposal, incorporating:
-1. Blind external electroacoustic & behavioral validation against Audioscan Verifit `NAL-NL2` targets and lab-fitted hearing aids (`qVCV_HAfit.xlsx`, `n = 19` Verifit ears / `n = 18` aided outcome ears),
+**Purpose:** Updated technical & quantitative handoff (Nov 20, 2026; Verifit formula labeling updated Dec 11, 2026) for the *Preliminary Studies* and *Approach* sections of the grant proposal, incorporating:
+1. Blind external electroacoustic & behavioral comparison against Audioscan Verifit targets as fitted in the laboratory (`NAL-NL1` for 14 ears, `NAL-NL2` for 5; `qVCV_HAfit.xlsx`, `n = 19` Verifit ears / `n = 18` aided outcome ears),
 2. Frequency-specific **soft-speech compression kneepoints (`CT`, `dB SPL`)** now implemented and live in `qPRO-Rx` (`http://audres.org/qPRO/`),
 3. Mechanistic analysis of **aided rollover prevention (`HL048`)** and **proximal loudness restoration vs. functional speech-clarity guardrails**, and
 4. Deployed clinical workflow updates across `audres.org/qCLS/`, `audres.org/qVCV/` (Dual-Mode Fixed + Adaptive SNR), and `audres.org/qPRO/`.
@@ -39,13 +39,17 @@ All three browser-based C99/WebAssembly booth tools are live (`<20 ms` local com
 - Composing $L_{\text{out}}(L_{\text{in}}) = L_{\text{HI}}(CU_{\text{NH}}(L_{\text{in}}))$ via a continuous bilinear hinge fit (`1:1` below `CT`, compressed above `CT` across `CU 5–40`) places the lower compression kneepoint **`CT` near `CU 10` (`~36–40 dB SPL`)**, bounded above an ambient room-noise floor (`42 dB` at `250 Hz`, `39 dB` at `500 Hz`, `36 dB SPL` at `0.75–8 kHz`), whereas the `CU 25` (`~75–85 dB SPL`) loudness inflection corresponds to high-level return toward linearity rather than the soft-speech kneepoint.
 - **Mechanistic Rollover Case (`HL048`):** Mild low/mid thresholds (`PTA = 28.3 dB HL`, wide LF/mid dynamic range) with steep high-frequency loss (`HF-PTA = 51.2 dB HL`). Physical Lab-Aid amplification caused **aided rollover** from **`78.5%` unaided down to `68.0%` aided**, driven by **`10/10 S → T` sibilant collapse** and **`5/10 G → D` burst confusions** (excess LF/mid fast WDRC upward masking + insufficient `6–8 kHz` fricative audibility). `qPRO-Rx` prevents this by prescribing higher mid-band `CT` (`41–45 dB SPL`), near-linear slow-release WDRC (`CR = 1.06:1` at `2 kHz`), and verified `6–8 kHz` `REAR` targets (`83.5%` predicted aided).
 
-### C. Blind External Validation vs. Audioscan Verifit `NAL-NL2` & Lab-Fitted Outcomes (`qVCV_HAfit.xlsx`)
-Evaluated **blindly with zero parameter tuning** on the independent real-ear verification spreadsheet (`qVCV_HAfit.xlsx`):
-- **Electroacoustic Agreement with Verifit `NAL-NL2` (`n = 19` ears, `128` band-ears across `250–6000 Hz`):**
-  - **`r = 0.858`** (`0.86`), **Mean Bias = `+0.19 dB`** (`-0.01 dB` on 4-frequency speech average `0.5/1/2/4 kHz`), band `MAE = 3.72 dB`, `4FA MAE = 3.07 dB`.
-  - **`84.2%` (`16/19`) of 4-frequency speech averages fall within the standard `±5 dB` clinical probe-mic verification tolerance**—matching Verifit targets on average as closely as audiologist-verified Lab Aids (`r = 0.878`, `76.2% <= ±5 dB`) while individualizing `CT`, `CR`, and `CU 50` `MPO` from patient loudness scaling.
-- **Physical Under-Fitting in Measured Aids (`n = 18` Lab Aids, `126` band-ears):**
-  - Lab Aids under-shot conversational targets at `0.5–1 kHz` by `-3.7` to `-5.4 dB` (open-dome vent leakage) and at `4 kHz` by `-4.3 dB` (receiver roll-off); Personal Aids under-amplified conversational speech by **`-11.7 dB`**.
+### C. Blind External Comparison vs. Audioscan Verifit Targets as Fitted in the Laboratory & Lab-Fitted Outcomes (`qVCV_HAfit.xlsx`)
+Evaluated **blindly with zero parameter tuning** on the independent real-ear verification spreadsheet (`qVCV_HAfit.xlsx`; original Audioscan Verifit screenshots recovered Dec 10, 2026 verified that the displayed targets were **`NAL-NL1` for 14 of the 19 benchmark ears and `NAL-NL2` for 5**, not `NAL-NL2` throughout):
+- **Electroacoustic Comparison with Audioscan Verifit Targets as Fitted in the Laboratory (`NAL-NL1` for 14 ears, `NAL-NL2` for 5; `n = 19` ears, `128` band-ears across `250–6000 Hz`):**
+  - **Pooled across all 19 ears (`128` band-ears):** **`r = 0.858`** (`0.86`), **Pooled Mean Bias = `+0.19 dB`** (`-0.01 dB` on 4-frequency speech average `0.5/1/2/4 kHz`), band `MAE = 3.72 dB`, `4FA MAE = 3.07 dB`, with **`84.2%` (`16/19`) of 4-frequency speech averages within `±5 dB`** of the displayed Verifit targets (comparable to the audiologist-verified Lab Aids vs. those same displayed targets: `r = 0.878`, `76.2% <= ±5 dB`).
+  - **Split by displayed Verifit formula (`qpro_core` `v1.2.0`):**
+    - **`NAL-NL1` (`14` ears, `93` band-ears):** Bias (`qPRO` minus target) = **`-1.09 dB`** (`SE = 0.78 dB` across ear means), `MAE = 3.47 dB`.
+    - **`NAL-NL2` (`5` ears, `35` band-ears):** Bias (`qPRO` minus target) = **`+3.57 dB`** (`SE = 1.90 dB` across ear means), `MAE = 4.37 dB`.
+  - *Labeling guardrail:* Because the near-zero `+0.19 dB` pooled bias averages a small negative offset against `NAL-NL1` (`14` ears) and a positive offset against `NAL-NL2` (`5` ears, two of which carry most of the difference), **do not describe the 19-ear benchmark as agreement with `NAL-NL2`**; label it *"Audioscan Verifit targets as fitted in the laboratory (NAL-NL1 for 14 ears, NAL-NL2 for 5)"* and quote both rows whenever per-formula figures are cited.
+- **Measured Lab Aids & Personal Aids as Worn (`n = 18` Lab Aids in `qVCV_HAfit.xlsx`, `126` band-ears; `33` Lab-Aid ears in recovered Verifit screens used in HAB manuscript §4.5):**
+  - Lab Aids were fitted to the targets displayed on the Verifit screen and under-shot those conversational targets at `0.5–1 kHz` by `-3.7` to `-5.4 dB` (open-dome vent leakage) and at `4 kHz` by `-4.3 dB` (receiver roll-off).
+  - Personal Aids were **deliberately left at the participants' own everyday settings** and not adjusted toward the displayed Verifit targets; their **`-11.7 dB`** difference at 65 dB SPL reflects the devices *as worn* by design of that condition, not a fitting failure.
 - **Behavioral Prediction of Aided `qVCV` (`n = 18` Lab-Aid ears):**
   - When physical Lab-Aid `4FA REAR 65` matched `qPRO-Rx` within `<= 5.5 dB` (`n = 13/18`), `qPRO-Rx` predicted observed aided `qVCV` at **`r = 0.894` (`MAE = 6.28%`; `79.8%` observed vs. `83.8%` predicted)**.
   - When physical Lab Aids under-amplified by `> 5.5 dB` (`n = 5/18`, mean shortfall `-8.6 dB`), observed aided `qVCV` fell **`24` percentage points** (`56.4%` observed vs. `80.5%` `qPRO-Rx` predicted potential; `r = 0.54` between `REAR 65` shortfall and `qVCV` loss).

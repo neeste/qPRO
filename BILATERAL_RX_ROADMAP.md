@@ -10,7 +10,7 @@
 
 `qPRO v1.2.0` currently computes hearing-aid targets (`REAR50`, `REAR65`, `REAR80`, `MPO`, `IG50/65/80`, `CT`, `CR`) **independently for each ear** (two monaural prescriptions stored side-by-side in `earSlots.Right` and `earSlots.Left`).
 
-- **Do not alter `qPRO v1.2.0` target equations during grant review:** Preliminary Studies in the R01 application cite the `qPRO-Rx v1.2.0` benchmark against clinical Audioscan Verifit `NAL-NL2` targets across 19 archival monaural fittings (`+0.19 dB` overall bias, `3.72 dB` per-band MAE, `-0.01 dB` 4FA bias, `16/19` [84.2%] within `±5 dB`).
+- **Do not alter `qPRO v1.2.0` target equations during grant review:** Preliminary Studies in the R01 application cite the `qPRO-Rx v1.2.0` benchmark against Audioscan Verifit targets as fitted in the laboratory (`NAL-NL1` for 14 ears, `NAL-NL2` for 5) across 19 archival monaural fittings (`+0.19 dB` pooled bias [`-1.09 ± 0.78 dB`, `MAE 3.47 dB` vs. `NAL-NL1`; `+3.57 ± 1.90 dB`, `MAE 4.37 dB` vs. `NAL-NL2`], `3.72 dB` pooled per-band MAE, `-0.01 dB` 4FA bias, `16/19` [84.2%] within `±5 dB`).
 - **When/if funded:** Aim 1 fits **bilateral** study hearing aids against a **bilateral `NAL-NL3`** comparator following the 6-month `M0` protocol lock. This document records what is already in place and the exact layer needed in `M0` to support true bilateral prescription.
 
 ---
